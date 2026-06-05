@@ -1,0 +1,50 @@
+data_dir: "/your_dataset_path"
+train_gender: both
+test_gender: both
+
+model: MambaS3
+
+
+
+dualvideomambaS3:
+  mm_input_size: 384
+  mm_output_sizes: [384]
+  dropout: 0.1
+  d_ffn: 1024
+  num_layers: 1
+  activation: 'GELU'
+  causal: false
+
+
+  mamba_config:
+    d_state: 12 
+    expand: 4 
+    d_conv: 4 
+    bidirectional: true
+
+
+
+# Mamba parameters
+mmmamba:
+  audio_input_size: 25 
+  video_input_size: 136
+  mm_input_size: 256
+  mm_output_sizes: [256]
+  dropout: 0.1
+  d_ffn: 1024
+  num_layers: 1
+  activation: 'GELU'
+  causal: false
+
+  mamba_config:
+    d_state: 12 
+    expand: 4 
+    d_conv: 4 
+    bidirectional: true
+
+
+  mamba_config:
+    d_state: 16 
+    expand: 4 
+    d_conv: 4 
+    bidirectional: true   
